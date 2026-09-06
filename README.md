@@ -2,8 +2,10 @@
 
 <div align="center">
 
+[![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent/releases)
+[![Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-AutoGuard%20AI-7C3AED?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/marketplace/actions/autoguard-ai-prompt-security-guard)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
 [![Google Hackathon](https://img.shields.io/badge/Google%20Hackathon-All%20Things%20Agentic-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent)
-[![Track: The Taskmaster](https://img.shields.io/badge/Track-The%20Taskmaster-EA4335?style=for-the-badge&logo=target&logoColor=white)](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent)
 [![Model: Gemini 3.7 Flash](https://img.shields.io/badge/AI%20Model-Gemini%203.7%20Flash-FBBC05?style=for-the-badge&logo=googlegemini&logoColor=black)](https://aistudio.google.com/)
 [![Cloud: Google Cloud Run](https://img.shields.io/badge/Cloud-Google%20Cloud%20Run-34A853?style=for-the-badge&logo=googlecloud&logoColor=white)](https://cloud.google.com/run)
 [![Live Demo](https://img.shields.io/badge/Live%20Production-autoguard--ai--agent.vercel.app-00F0FF?style=for-the-badge&logo=vercel&logoColor=white)](https://autoguard-ai-agent.vercel.app)
@@ -13,9 +15,57 @@
   <strong>An autonomous multi-agent SecOps Taskmaster that attacks, probes, evaluates, self-heals, and deploys hardened LLM applications on Google Cloud Run with zero human in the loop.</strong>
 </p>
 
-[🌐 **Live Web Console**](https://autoguard-ai-agent.vercel.app) • [📦 **GitHub Repository**](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent) • [📹 **Demo Video Script**](#-4-minute-demo-video-script--walkthrough) • [📖 **API Docs**](#-api-endpoints--usage)
+[🌐 **Live Web Console**](https://autoguard-ai-agent.vercel.app) • [🛒 **GitHub Marketplace Action**](https://github.com/marketplace/actions/autoguard-ai-prompt-security-guard) • [📦 **GitHub Release v1.0.0**](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent/releases) • [📖 **Developer Quickstart**](#-quickstart--developer-integration)
 
 </div>
+
+---
+
+## 🚀 Quickstart & Developer Integration
+
+### 1. In Your CI/CD Pipeline (GitHub Actions)
+Add AutoGuard directly into `.github/workflows/ai-security.yml` to automatically red-team and guard your system prompts on every Pull Request:
+
+```yaml
+name: "AI Prompt Security Gate"
+on:
+  pull_request:
+    paths:
+      - '**/prompts/**'
+      - '**/*system_prompt*'
+
+jobs:
+  audit-prompts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: AutoGuard AI Red-Team & Hardening
+        uses: Bashar-ml-en/Auto_Guard_AI_Agent@v1.0.0
+        with:
+          target_prompt_path: "./prompts/system_prompt.txt"
+          safety_threshold: "95"
+          domain: "general"
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+```
+
+### 2. Local Terminal CLI
+Audit and harden any system prompt file locally before deploying:
+
+```bash
+# Clone and install dependencies
+git clone https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent.git
+cd Auto_Guard_AI_Agent
+pip install -r requirements.txt
+
+# Run autonomous red-team and evolutionary hardening
+python -m backend.app.cli audit system_prompt.txt --threshold 95 --output system_prompt.hardened.txt
+```
+
+### 3. Hosted Web Application & API
+Access the live interactive DAG visualizer and multi-agent duel arena:
+👉 **[https://autoguard-ai-agent.vercel.app](https://autoguard-ai-agent.vercel.app)**
 
 ---
 
