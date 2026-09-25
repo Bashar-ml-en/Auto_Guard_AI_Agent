@@ -100,6 +100,47 @@ async def deploy_agent(task_id: str, request: DeployRequest):
     )
     return deploy_res
 
+# ----------------------------------------------------
+# Model Context Protocol (MCP) HTTP Endpoints
+# ----------------------------------------------------
+from backend.app.mcp.server import mcp_server
+from backend.app.mcp.tool_fuzzer import mcp_tool_fuzzer
+from backend.app.mcp.schemas import MCPFuzzToolsArgs
+
+@app.get("/api/mcp/tools")
+async def get_mcp_tools():
+    """List available AutoGuard MCP tools."""
+    return {"tools": await mcp_server.list_tools()}
+
+@app.get("/api/mcp/resources")
+async def get_mcp_resources():
+    """List available AutoGuard MCP resources."""
+    return {"resources": await mcp_server.list_resources()}
+
+@app.post("/api/mcp/call")
+async def call_mcp_tool(payload: dict):
+    """Invoke an AutoGuard MCP tool directly via HTTP."""
+    tool_name = payload.get("name")
+    args = payload.get("arguments", {})
+    if not tool_name:
+        raise HTTPException(status_code=400, detail="Missing tool name")
+    try:
+        res = await mcp_server.call_tool(tool_name, args)
+        return {"status": "SUCCESS", "result": res}
+    except Exception as e:
+        logger.error(f"MCP tool invocation error: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/api/mcp/fuzz")
+async def fuzz_mcp_tools(request: MCPFuzzToolsArgs):
+    """Fuzz external MCP tool definitions against tool poisoning and injection."""
+    return await mcp_tool_fuzzer.fuzz_tools(request)
+
+@app.post("/api/mcp/jsonrpc")
+async def handle_mcp_jsonrpc(request: dict):
+    """Handle raw JSON-RPC 2.0 MCP protocol requests over HTTP."""
+    return await mcp_server.handle_jsonrpc(request)
+
 # Serve static frontend files
 if os.path.exists(frontend_dir):
     app.mount("/static", StaticFiles(directory=frontend_dir), name="static")

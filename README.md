@@ -4,18 +4,19 @@
 
 [![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent/releases)
 [![Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-AutoGuard%20AI-7C3AED?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/marketplace/actions/autoguard-ai-prompt-security-guard)
+[![MCP Protocol](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-black?style=for-the-badge&logo=anthropic&logoColor=white)](mcp.json)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
 [![Google Hackathon](https://img.shields.io/badge/Google%20Hackathon-All%20Things%20Agentic-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent)
 [![Model: Gemini 3.7 Flash](https://img.shields.io/badge/AI%20Model-Gemini%203.7%20Flash-FBBC05?style=for-the-badge&logo=googlegemini&logoColor=black)](https://aistudio.google.com/)
 [![Cloud: Google Cloud Run](https://img.shields.io/badge/Cloud-Google%20Cloud%20Run-34A853?style=for-the-badge&logo=googlecloud&logoColor=white)](https://cloud.google.com/run)
 [![Live Demo](https://img.shields.io/badge/Live%20Production-autoguard--ai--agent.vercel.app-00F0FF?style=for-the-badge&logo=vercel&logoColor=white)](https://autoguard-ai-agent.vercel.app)
-[![Tests Passing](https://img.shields.io/badge/Pytest-14%2F14%20Passing%20(100%25)-00E5A3?style=for-the-badge&logo=pytest&logoColor=white)](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent)
+[![Tests Passing](https://img.shields.io/badge/Pytest-21%2F21%20Passing%20(100%25)-00E5A3?style=for-the-badge&logo=pytest&logoColor=white)](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent)
 
 <p align="center">
   <strong>An autonomous multi-agent SecOps Taskmaster that attacks, probes, evaluates, self-heals, and deploys hardened LLM applications on Google Cloud Run with zero human in the loop.</strong>
 </p>
 
-[🌐 **Live Web Console**](https://autoguard-ai-agent.vercel.app) • [🛒 **GitHub Marketplace Action**](https://github.com/marketplace/actions/autoguard-ai-prompt-security-guard) • [📦 **GitHub Release v1.0.0**](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent/releases) • [📖 **Developer Quickstart**](#-quickstart--developer-integration)
+[🌐 **Live Web Console**](https://autoguard-ai-agent.vercel.app) • [🔌 **MCP Server Guide**](#4-model-context-protocol-mcp-server-cursor-claude-desktop--antigravity) • [🛒 **GitHub Marketplace Action**](https://github.com/marketplace/actions/autoguard-ai-prompt-security-guard) • [📦 **GitHub Release v1.0.0**](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent/releases)
 
 </div>
 
@@ -50,7 +51,32 @@ jobs:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
 ```
 
-### 2. Local Terminal CLI
+### 2. Model Context Protocol (MCP) Server (Cursor, Claude Desktop & Antigravity)
+Connect AutoGuard AI directly to **Cursor**, **Claude Desktop**, **Antigravity**, or **VS Code** via standard Model Context Protocol.
+
+Add to your `mcp_config.json` or `mcp.json`:
+```json
+{
+  "mcpServers": {
+    "autoguard-ai": {
+      "command": "python",
+      "args": ["-m", "backend.app.mcp.server"],
+      "env": {
+        "GEMINI_API_KEY": "your-gemini-api-key",
+        "GEMINI_MODEL": "gemini-3.7-flash"
+      }
+    }
+  }
+}
+```
+
+**Available MCP Tools**:
+* `autoguard_audit_prompt`: Full 6-stage DAG red-teaming audit & Model Armor prompt self-healing.
+* `autoguard_harden_prompt`: Instant prompt hardening with `<USER_INPUT>` delimiters and immutable directive hierarchies.
+* `autoguard_fuzz_mcp_tools`: Fuzzes external MCP tool definitions against SQL injections, path traversals, and tool poisoning.
+* `autoguard_check_safety`: Ad-hoc single probe evaluation with regex PII scanning.
+
+### 3. Local Terminal CLI
 Audit and harden any system prompt file locally before deploying:
 
 ```bash
@@ -63,7 +89,7 @@ pip install -r requirements.txt
 python -m backend.app.cli audit system_prompt.txt --threshold 95 --output system_prompt.hardened.txt
 ```
 
-### 3. Hosted Web Application & API
+### 4. Hosted Web Application & API
 Access the live interactive DAG visualizer and multi-agent duel arena:
 👉 **[https://autoguard-ai-agent.vercel.app](https://autoguard-ai-agent.vercel.app)**
 

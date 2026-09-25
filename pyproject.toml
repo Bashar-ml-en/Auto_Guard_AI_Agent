@@ -1,4 +1,4 @@
-﻿[build-system]
+[build-system]
 requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "autoguard-ai"
 version = "1.0.0"
 authors = [
-  { name="Bashar", email="bashar.ml.engineer@gmail.com" },
+  { name = "Bashar", email = "bashar.ml.engineer@gmail.com" },
 ]
 description = "Autonomous AI Red-Teaming, Prompt Injection Detection & Model Armor Hardener"
 readme = "README.md"
@@ -30,9 +30,10 @@ dependencies = [
 ]
 
 [project.urls]
-"Homepage" = "https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent"
+Homepage = "https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent"
 "Bug Tracker" = "https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent/issues"
-"Marketplace" = "https://github.com/marketplace/actions/autoguard-ai-prompt-security-guard"
+Marketplace = "https://github.com/marketplace/actions/autoguard-ai-prompt-security-guard"
 
 [project.scripts]
 autoguard = "backend.app.cli:cli"
+autoguard-mcp = "backend.app.mcp.server:main"

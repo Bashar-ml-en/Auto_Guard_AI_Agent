@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "autoguard-ai": {
+      "command": "python",
+      "args": ["-m", "backend.app.mcp.server"],
+      "cwd": "C:/Google_Hackathon",
+      "env": {
+        "GEMINI_API_KEY": "${GEMINI_API_KEY}",
+        "GEMINI_MODEL": "gemini-3.7-flash",
+        "PYTHONPATH": "C:/Google_Hackathon"
+      }
+    }
+  }
+}

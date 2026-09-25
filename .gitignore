@@ -34,3 +34,6 @@ artifacts/
 deploy/generated/
 
 .vercel
+
+backend/artifacts/
+backend/deploy/generated/
