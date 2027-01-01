@@ -27,6 +27,11 @@ dependencies = [
     "rich>=13.7.0",
     "pytest>=8.0.0",
     "httpx>=0.27.0",
+    "pydantic-settings>=2.2.0",
+    "python-dotenv>=1.0.1",
+    "sse-starlette>=2.0.0",
+    "google-cloud-firestore>=2.16.0",
+    "google-cloud-storage>=2.14.0",
 ]
 
 [project.urls]
@@ -37,3 +42,6 @@ Marketplace = "https://github.com/marketplace/actions/autoguard-ai-prompt-securi
 [project.scripts]
 autoguard = "backend.app.cli:cli"
 autoguard-mcp = "backend.app.mcp.server:main"
+
+[tool.setuptools.packages.find]
+include = ["backend*"]
