@@ -2,7 +2,7 @@
 import os
 import logging
 from typing import Dict, Any
-from backend.app.config import settings
+from backend.app.config import settings, output_root
 
 logger = logging.getLogger("autoguard.cloudrun")
 
@@ -23,7 +23,7 @@ class CloudRunService:
     ) -> Dict[str, Any]:
         """Bundle the hardened prompt into a standalone Cloud Run microservice and deploy."""
         target_service = service_name or f"{self.default_service_name}-{task_id[:6]}"
-        deploy_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "deploy", "generated", task_id)
+        deploy_dir = os.path.join(output_root, "deploy", "generated", task_id)
         os.makedirs(deploy_dir, exist_ok=True)
 
         # 1. Generate standalone microservice code (main.py)

@@ -3,7 +3,7 @@ import os
 import json
 import logging
 from typing import Dict, Any
-from backend.app.config import settings
+from backend.app.config import settings, output_root
 
 logger = logging.getLogger("autoguard.storage")
 
@@ -13,7 +13,7 @@ class StorageService:
     def __init__(self):
         self.bucket_name = settings.gcs_bucket_name
         self.client = None
-        self.local_artifact_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "artifacts")
+        self.local_artifact_dir = os.path.join(output_root, "artifacts")
         os.makedirs(self.local_artifact_dir, exist_ok=True)
         self._init_storage()
 

@@ -1,5 +1,6 @@
 """Configuration management for AutoGuard AI."""
 import os
+import tempfile
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from dotenv import load_dotenv
 
@@ -36,3 +37,6 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 settings = Settings()
+
+# Vercel only allows writing to the temporary folder
+output_root = os.path.join(tempfile.gettempdir(), "autoguard") if os.getenv("VERCEL") else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
